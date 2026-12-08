@@ -111,11 +111,6 @@ Adopts `package-boost-php` 0.18.0 / boost-core 0.20.0. boost-core 0.20 makes `wi
   ```diff
   -    ->withTags(Tag::Php, Tag::Laravel, 'release-automation');
   +    ->withTags([Tag::Php, Tag::Laravel, 'release-automation']);
-  
-  
-  
-  
-  
   ```
   `withAgents()`, `withAllowedVendors()`, `withExcludedSkills()`, and `withConventions()` already took arrays — only variadic `withTags()` callers need the edit.
   
@@ -410,23 +405,6 @@ Pre-0.7.0, installing `package-boost-laravel` (which pulled `boost-core` as a Co
     "post-install-cmd": ["SanderMuller\\BoostCore\\Scripts\\BoostAutoSync::run"],
     "post-update-cmd":  ["SanderMuller\\BoostCore\\Scripts\\BoostAutoSync::run"]
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 A dependency's own `post-install-cmd` does not fire in a consuming project — only the root package's scripts run — so this must live in *your* `composer.json`. Otherwise, run `vendor/bin/boost sync` yourself (e.g. in CI). `BOOST_SKIP_AUTOSYNC=1` still disables the callback.
 
@@ -446,23 +424,6 @@ See [`boost-core`'s 0.5 → 0.6 UPGRADING](https://github.com/sandermuller/boost
 
 ```bash
 composer update sandermuller/package-boost-laravel --with-all-dependencies
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 `--with-all-dependencies` lets composer move `boost-core` and `package-boost-php` together. If you want to keep automatic sync on `composer install`, also add the `BoostAutoSync::run` callback to your project's `post-install-cmd` / `post-update-cmd` (see Breaking above).
 
@@ -517,26 +478,6 @@ Tracks the `boost-core` 0.4.0 family release. `package-boost-laravel`'s own surf
 
 ```
 ~/.{agent}/skills/<basename>/  →  ~/.{agent}/skills/<vendor>__<package>/
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 The slug now carries the full Composer `vendor/package` name with the slash rewritten to `__` — a sequence the Composer name spec forbids, so the mapping is collision-free across vendors. A one-time auto-migration with an ownership check relocates existing user-scope skill directories on the next sync; no manual action required.
 
@@ -553,26 +494,6 @@ Both constraints move together — `package-boost-php` 0.4.0 is the floor and it
 
 ```bash
 composer update sandermuller/package-boost-laravel
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 The `post-update-cmd` auto-sync hook runs the skill-path migration on the next install/update. Skip it with `BOOST_SKIP_AUTOSYNC=1` if you want to defer the move.
 
@@ -613,27 +534,6 @@ Laravel 11 is intentionally not supported — `laravel/pao` (an essential dev-ou
 
 ```bash
 composer require --dev sandermuller/package-boost-laravel
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 ```
 `post-install-cmd` / `post-update-cmd` are wired to `BoostCore\Scripts\BoostAutoSync::run`. Skip with `BOOST_SKIP_AUTOSYNC=1` if you want to opt out of auto-sync on `composer install`.
 

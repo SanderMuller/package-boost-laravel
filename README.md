@@ -43,7 +43,7 @@ vendor/bin/boost install   # pick agents and allowlist vendors
 vendor/bin/boost sync      # fan skills + guidelines out
 ```
 
-PHP 8.3+ and Laravel 12 or 13. `sandermuller/package-boost-php`, `sandermuller/boost-core`, and `stolt/lean-package-validator` all come in transitively — do **not** require any of them separately.
+PHP 8.4+ and Laravel 12 or 13. `sandermuller/package-boost-php`, `sandermuller/boost-core`, and `stolt/lean-package-validator` all come in transitively — do **not** require any of them separately.
 
 Allowlist both package vendors in `boost.php`, since inheritance is a Composer dependency and not an allowlist entry:
 

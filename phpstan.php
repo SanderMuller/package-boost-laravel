@@ -5,7 +5,6 @@ use SanderMuller\PhpstanPreset\Preset;
 return Preset::package()
     ->withPaths(['src', 'tests'])
     ->withParameters([
-        'type_coverage' => ['declare' => 100, 'constant' => 0],
         'type_perfect' => ['narrow_param' => false, 'narrow_return' => false, 'null_over_false' => false],
     ])
     ->withIgnoredError(identifier: 'property.notFound', paths: ['tests/*'], reportUnmatched: false)

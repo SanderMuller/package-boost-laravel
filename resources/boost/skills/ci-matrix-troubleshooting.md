@@ -56,8 +56,8 @@ exclude:
     laravel: '14.*'   # if a future Laravel 14 floors at PHP 8.4
 ```
 
-At the current PHP 8.3 floor with Laravel 12+13 no exclude is needed —
-both run on 8.3+.
+At the current PHP 8.4 floor with Laravel 12+13 no exclude is needed —
+both run on 8.4+.
 
 ## Cell-specific failures
 

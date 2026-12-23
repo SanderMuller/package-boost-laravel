@@ -3,13 +3,8 @@
 use SanderMuller\PhpstanPreset\Preset;
 
 return Preset::package()
-    ->withPaths([
-        'src',
-        'tests',
-    ])
     ->withParameters([
         'type_perfect' => [
-            'narrow_param' => false,
             'narrow_return' => false,
             'null_over_false' => false,
         ],
